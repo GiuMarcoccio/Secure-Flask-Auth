@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h2>Audit Log (Last 50)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Time (UTC)</th>
+        <th>Event</th>
+        <th>Success</th>
+        <th>User ID</th>
+        <th>Email</th>
+        <th>IP</th>
+        <th>User Agent</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for e in events %}
+      <tr>
+        <td>{{ e.timestamp }}</td>
+        <td>{{ e.event }}</td>
+        <td>{{ '✔' if e.success else '✖' }}</td>
+        <td>{{ e.user_id or '' }}</td>
+        <td>{{ e.email or '' }}</td>
+        <td>{{ e.ip or '' }}</td>
+        <td>{{ e.user_agent or '' }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p style="margin-top:12px;">
+    <a href="{{ url_for('dashboard') }}">Back to dashboard</a>
+  </p>
+</div>
+{% endblock %}

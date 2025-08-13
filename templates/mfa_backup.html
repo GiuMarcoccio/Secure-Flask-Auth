@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Backup Codes</h2>
+<p>Save these codes somewhere safe. Each code can be used once.</p>
+<ul>
+  {% for c in codes %}
+    <li><code>{{ c }}</code></li>
+  {% endfor %}
+</ul>
+<form method="POST" action="{{ url_for('mfa_regenerate_backup') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit">Regenerate Backup Codes</button>
+</form>
+<p><a href="{{ url_for('dashboard') }}">Done</a></p>
+{% endblock %}

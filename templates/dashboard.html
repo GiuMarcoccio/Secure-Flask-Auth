@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:900px;margin:24px auto;font-family:system-ui,Segoe UI,Roboto,Arial;">
+  <h1 style="margin-bottom:8px;">Welcome, {{ username }} 👋</h1>
+  <p style="color:#555;margin-top:0;">Signed in as <b>{{ email }}</b></p>
+
+  <hr style="margin:20px 0;">
+
+  <section style="margin-bottom:20px;">
+    <h2 style="margin:0 0 8px;">Account Security</h2>
+    {% if mfa_enabled %}
+      <p style="margin:6px 0;">MFA status: <b style="color:#2e7d32;">Enabled</b></p>
+      <details style="margin:12px 0;">
+        <summary><b>Regenerate backup codes</b> (old ones become invalid)</summary>
+        <form method="POST" action="{{ url_for('mfa_regenerate_backup') }}" style="margin-top:10px;">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" style="padding:8px 12px;border:1px solid #ccc;border-radius:6px;cursor:pointer;">
+            Generate new backup codes
+          </button>
+        </form>
+        <p style="color:#666;font-size:0.95em;margin-top:8px;">
+          You’ll see the new codes once. Save them securely. The previous codes will stop working immediately.
+        </p>
+      </details>
+    {% else %}
+      <p style="margin:6px 0;">MFA status: <b style="color:#d32f2f;">Disabled</b></p>
+      <a href="{{ url_for('mfa_setup') }}"
+         style="display:inline-block;padding:8px 12px;border:1px solid #ccc;border-radius:6px;text-decoration:none;">
+        Enable MFA (scan QR code)
+      </a>
+    {% endif %}
+  </section>
+
+  <section style="margin:16px 0;">
+    <h2 style="margin:0 0 8px;">Quick Links</h2>
+    <p style="margin:6px 0;">
+      <a href="{{ url_for('audit') }}">View Audit Log</a> ·
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </p>
+  </section>
+</div>
+{% endblock %}

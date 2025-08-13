@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Two-Factor Authentication</h2>
+<p>MFA is <b>enabled</b> on your account.</p>
+
+<form method="POST" action="{{ url_for('mfa_regenerate_backup') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit">Regenerate Backup Codes</button>
+</form>
+
+<p style="margin-top:10px;">
+  <a href="{{ url_for('dashboard') }}">Back to dashboard</a>
+</p>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Enable Two-Factor Authentication (TOTP)</h2>
+<ol>
+  <li>Open Google Authenticator, Authy, or your TOTP app.</li>
+  <li>Scan this QR code or add the secret manually.</li>
+</ol>
+<img alt="QR" src="{{ qr_data_uri }}" style="border:1px solid #ccc; padding:6px;">
+<p><b>Secret:</b> <code>{{ secret }}</code></p>
+
+<form method="POST">
+  {{ form.hidden_tag() }}
+  <label>{{ form.code.label }}</label> {{ form.code }}
+  {{ form.submit }}
+</form>
+<p><a href="{{ url_for('dashboard') }}">Skip for now</a></p>
+{% endblock %}

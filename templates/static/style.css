@@ -1,0 +1,60 @@
+/* static/style.css */
+
+/* General page styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fa;
+    margin: 0;
+    padding: 0;
+}
+
+/* Table styling */
+table {
+    border-collapse: collapse;
+    width: 95%;
+    margin: 20px auto;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+th, td {
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid #eaeaea;
+}
+
+th {
+    background-color: #2f5d62;
+    color: white;
+    font-weight: 600;
+}
+
+tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Headings */
+h1, h2, h3 {
+    text-align: center;
+    color: #2f5d62;
+    margin-top: 20px;
+}
+
+/* Links */
+a {
+    color: #2f5d62;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Container for content */
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
